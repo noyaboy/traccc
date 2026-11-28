@@ -43,6 +43,7 @@ inline void estimate_track_params(
 
     // Get bound track parameter
     bound_track_parameters<>& track_params = params_device.at(globalIndex);
+    new (&track_params) bound_track_parameters<>();
     seed_to_bound_param_vector(track_params, measurements_device,
                                spacepoints_device, this_seed, bfield);
 
